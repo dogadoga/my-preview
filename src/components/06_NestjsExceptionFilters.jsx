@@ -403,6 +403,7 @@ export default function NestjsExceptionFilters() {
               を作り、メソッドにバインドする最小パターン
             </p>
             <CodeBlock>
+              {cmt("// http-exception.filter.ts")}{"\n"}
               {dec("@Catch")}(<typ>HttpException</typ>){"\n"}
               {kw("export class")} <typ>HttpExceptionFilter</typ>{" "}
               {kw("implements")} <typ>ExceptionFilter</typ> {"{"}
@@ -472,6 +473,7 @@ export default function NestjsExceptionFilters() {
               を受け取ります。
             </p>
             <CodeBlock>
+              {cmt("// cats.controller.ts")}{"\n"}
               {kw("throw new")} <typ>HttpException</typ>({"{"}
               {"\n"}
               {"  "}status: <typ>HttpStatus</typ>.FORBIDDEN,{"\n"}
@@ -591,6 +593,7 @@ export default function NestjsExceptionFilters() {
               オブジェクトにアクセスできます。
             </p>
             <CodeBlock>
+              {cmt("// http-exception.filter.ts")}{"\n"}
               {kw("import")} {"{"} ExceptionFilter, Catch, ArgumentsHost,
               HttpException {"}"} {kw("from")} {str("'@nestjs/common'")};{"\n"}
               {kw("import")} {"{"} Request, Response {"}"} {kw("from")}{" "}
@@ -637,6 +640,7 @@ export default function NestjsExceptionFilters() {
               <Code>HttpException</Code> 以外も含むすべての例外を補足できます。
             </p>
             <CodeBlock>
+              {cmt("// all-exceptions.filter.ts")}{"\n"}
               {dec("@Catch")}(){"\n"}
               {kw("export class")} <typ>AllExceptionsFilter</typ>{" "}
               {kw("implements")} <typ>ExceptionFilter</typ> {"{"}
@@ -660,6 +664,7 @@ export default function NestjsExceptionFilters() {
               を継承すると、デフォルトの例外処理を呼び出しながら独自の処理を追加できます。
             </p>
             <CodeBlock>
+              {cmt("// all-exceptions.filter.ts")}{"\n"}
               {kw("import")} {"{"} Catch, ArgumentsHost {"}"} {kw("from")}{" "}
               {str("'@nestjs/common'")};{"\n"}
               {kw("import")} {"{"} BaseExceptionFilter {"}"} {kw("from")}{" "}
@@ -699,6 +704,7 @@ export default function NestjsExceptionFilters() {
                   <span style={{ color: theme.textMuted, fontSize: 12 }}>@UseFilters() をメソッドに付与</span>
                 </div>
                 <CodeBlock>
+                  {cmt("// cats.controller.ts")}{"\n"}
                   {dec("@Post")}(){"\n"}
                   {dec("@UseFilters")}({kw("new")} <typ>HttpExceptionFilter</typ>()){"\n"}
                   {kw("async")} create({dec("@Body")}() dto: <typ>CreateCatDto</typ>) {"{}"}
@@ -711,6 +717,7 @@ export default function NestjsExceptionFilters() {
                   <span style={{ color: theme.textMuted, fontSize: 12 }}>@UseFilters() をクラスに付与</span>
                 </div>
                 <CodeBlock>
+                  {cmt("// cats.controller.ts")}{"\n"}
                   {dec("@Controller")}(){"\n"}
                   {dec("@UseFilters")}({kw("new")} <typ>HttpExceptionFilter</typ>()){"\n"}
                   {kw("export class")} <typ>CatsController</typ> {"{}"}
@@ -723,6 +730,7 @@ export default function NestjsExceptionFilters() {
                   <span style={{ color: theme.textMuted, fontSize: 12 }}>app.useGlobalFilters() で全体に適用</span>
                 </div>
                 <CodeBlock>
+                  {cmt("// main.ts")}{"\n"}
                   app.useGlobalFilters({kw("new")} <typ>HttpExceptionFilter</typ>());
                 </CodeBlock>
               </div>
@@ -736,6 +744,7 @@ export default function NestjsExceptionFilters() {
               トークンを使ってモジュールから登録すると DI を利用できます。
             </p>
             <CodeBlock>
+              {cmt("// app.module.ts")}{"\n"}
               {dec("@Module")}({"{"}
               {"\n"}
               {"  "}providers: [{"\n"}

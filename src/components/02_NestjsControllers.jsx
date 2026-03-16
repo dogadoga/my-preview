@@ -245,6 +245,7 @@ export default function App() {
               lineHeight: 1.8,
               border: "1px solid #1e3a5f",
             }}>
+              <div><span style={{ color: "#64748b" }}>// cats.controller.ts</span></div>
               <div><span style={{ color: "#f59e0b" }}>@Controller</span><span style={{ color: "#94a3b8" }}>(</span><span style={{ color: "#86efac" }}>'cats'</span><span style={{ color: "#94a3b8" }}>)</span><span style={{ color: "#64748b" }}>  // プレフィックス → /cats</span></div>
               <div><span style={{ color: "#93c5fd" }}>export class</span> <span style={{ color: "#fde68a" }}>CatsController</span> {'{'}</div>
               <div style={{ paddingLeft: 24 }}>
@@ -341,6 +342,7 @@ export default function App() {
               border: "1px solid #1e3a5f",
               marginBottom: 12,
             }}>
+              <div><span style={{ color: "#64748b" }}>// cats.controller.ts</span></div>
               <div><span style={{ color: "#f59e0b" }}>@Get</span><span style={{ color: "#94a3b8" }}>()</span></div>
               <div><span style={{ color: "#93c5fd" }}>findAll</span><span style={{ color: "#94a3b8" }}>(<span style={{ color: "#f59e0b" }}>@Res</span>({'{ passthrough: true }'}) res: Response) {'{'}</span></div>
               <div style={{ paddingLeft: 24 }}>
@@ -384,6 +386,7 @@ export default function App() {
             lineHeight: 1.9,
             border: "1px solid #1e3a5f",
           }}>
+            <div style={{ color: "#64748b", marginBottom: 8 }}>// cats.controller.ts</div>
             <div style={{ color: "#64748b", marginBottom: 8 }}>// DTO はクラスで定義（interface は NG）</div>
             <div><span style={{ color: "#93c5fd" }}>export class</span> <span style={{ color: "#fde68a" }}>CreateCatDto</span> {'{'}</div>
             <div style={{ paddingLeft: 20 }}>
@@ -416,6 +419,7 @@ export default function App() {
               border: "1px solid #1e3a5f",
               marginBottom: 12,
             }}>
+              <div style={{ color: "#64748b" }}>// cats.controller.ts</div>
               <div style={{ color: "#64748b" }}>// URLパラメータ: GET /cats/42</div>
               <div><span style={{ color: "#f59e0b" }}>@Get</span><span style={{ color: "#94a3b8" }}>(</span><span style={{ color: "#86efac" }}>':id'</span><span style={{ color: "#94a3b8" }}>)</span></div>
               <div><span style={{ color: "#93c5fd" }}>findOne</span><span style={{ color: "#94a3b8" }}>(<span style={{ color: "#f59e0b" }}>@Param</span>(<span style={{ color: "#86efac" }}>'id'</span>) id: string) {'{ ... }'}</span></div>
@@ -444,6 +448,7 @@ export default function App() {
               lineHeight: 1.9,
               border: "1px solid #1e3a5f",
             }}>
+              <div><span style={{ color: "#64748b" }}>// app.module.ts</span></div>
               <div><span style={{ color: "#f59e0b" }}>@Module</span><span style={{ color: "#94a3b8" }}>({'{'}</span></div>
               <div style={{ paddingLeft: 20 }}><span style={{ color: "#e2e8f0" }}>controllers</span><span style={{ color: "#94a3b8" }}>: [</span><span style={{ color: "#fde68a" }}>CatsController</span><span style={{ color: "#94a3b8" }}>],</span></div>
               <div><span style={{ color: "#94a3b8" }}>{'}'}</span><span style={{ color: "#94a3b8" }}>)</span></div>

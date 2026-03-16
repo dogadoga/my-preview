@@ -175,8 +175,8 @@ const highlight = (text) => {
 };
 
 const HLCodeBlock = ({ lines }) => (
-  <div
-    style={{
+  <div>
+    <div style={{
       background: "#0a0e1a",
       borderRadius: 10,
       padding: 18,
@@ -192,6 +192,7 @@ const HLCodeBlock = ({ lines }) => (
         {highlight(line)}
       </div>
     ))}
+  </div>
   </div>
 );
 
@@ -237,6 +238,7 @@ function OverviewTab() {
   ];
 
   const minimalCode = [
+    `// cats/cats.module.ts`,
     `IM_PORT { Module } from '@nestjs/common';`,
     `IM_PORT { CatsController } from './cats.controller';`,
     `IM_PORT { CatsService } from './cats.service';`,
@@ -580,6 +582,7 @@ function DecoratorTab() {
         </p>
         <HLCodeBlock
           lines={[
+            `// cats/cats.module.ts`,
             `IM_PORT { Module, Global } from '@nestjs/common';`,
             `IM_PORT { CatsController } from './cats.controller';`,
             `IM_PORT { CatsService } from './cats.service';`,
