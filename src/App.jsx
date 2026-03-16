@@ -4,7 +4,9 @@ const modules = import.meta.glob('./components/*.jsx', { eager: true });
 
 const components = Object.entries(modules).map(([path, mod]) => {
   const fileName = path.replace('./components/', '').replace('.jsx', '');
-  const title = fileName.replace(/([A-Z])/g, ' $1').trim();
+  // Remove leading number prefix (e.g., "01_NestjsFirstSteps" -> "NestjsFirstSteps")
+  const cleanName = fileName.replace(/^\d+_/, '');
+  const title = cleanName.replace(/([A-Z])/g, ' $1').trim();
   return { title, Component: mod.default };
 });
 
