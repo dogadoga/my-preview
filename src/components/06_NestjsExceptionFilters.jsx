@@ -132,7 +132,7 @@ const tabs = [
   "注意点 & Tips",
 ];
 
-export default function App() {
+export default function NestjsExceptionFilters() {
   const [active, setActive] = useState(0);
 
   return (
@@ -585,7 +585,7 @@ export default function App() {
         <div>
           <Section title="カスタム Exception Filter の作り方">
             <p style={{ color: theme.textDim, fontSize: 13, lineHeight: 1.8 }}>
-              <Code>ExceptionFilter</Code> インターフェースを実装し、
+              <Code>ExceptionFilter</Code> インターフェースに従ったクラスを定義し、
               <Code>@Catch()</Code> デコレータで対象例外を指定します。
               <Code>ArgumentsHost</Code> を介して Request / Response
               オブジェクトにアクセスできます。
