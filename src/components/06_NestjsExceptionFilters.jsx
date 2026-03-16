@@ -692,63 +692,40 @@ export default function NestjsExceptionFilters() {
         <div>
           <Section title="3つのスコープでのバインド">
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              {[
-                {
-                  label: "メソッドスコープ",
-                  color: theme.blue,
-                  desc: "@UseFilters() をメソッドに付与",
-                  code: `${dec("@Post")}()\n${dec("@UseFilters")}(${kw("new")} ${typ("HttpExceptionFilter")}())\n${kw("async")} create(${dec("@Body")}() dto: ${typ("CreateCatDto")}) {}`,
-                },
-                {
-                  label: "コントローラスコープ",
-                  color: theme.purple,
-                  desc: "@UseFilters() をクラスに付与",
-                  code: `${dec("@Controller")}()\n${dec("@UseFilters")}(${kw("new")} ${typ("HttpExceptionFilter")}())\n${kw("export class")} ${typ("CatsController")} {}`,
-                },
-                {
-                  label: "グローバルスコープ",
-                  color: theme.accent,
-                  desc: "app.useGlobalFilters() で全体に適用",
-                  code: `app.useGlobalFilters(${kw("new")} ${typ("HttpExceptionFilter")}());`,
-                },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  style={{
-                    border: `1px solid ${item.color}33`,
-                    borderRadius: 10,
-                    padding: 16,
-                    background: item.color + "08",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      gap: 8,
-                      alignItems: "center",
-                      marginBottom: 8,
-                    }}
-                  >
-                    <Tag color={item.color}>{item.label}</Tag>
-                    <span style={{ color: theme.textMuted, fontSize: 12 }}>
-                      {item.desc}
-                    </span>
-                  </div>
-                  <div
-                    style={{
-                      background: "#0a0e1a",
-                      borderRadius: 8,
-                      padding: "12px 16px",
-                      fontFamily: "monospace",
-                      fontSize: 12,
-                      lineHeight: 1.9,
-                      border: "1px solid #1e3a5f",
-                    }}
-                  >
-                    {item.code}
-                  </div>
+              {/* メソッドスコープ */}
+              <div style={{ border: `1px solid ${theme.blue}33`, borderRadius: 10, padding: 16, background: theme.blue + "08" }}>
+                <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 8 }}>
+                  <Tag color={theme.blue}>メソッドスコープ</Tag>
+                  <span style={{ color: theme.textMuted, fontSize: 12 }}>@UseFilters() をメソッドに付与</span>
                 </div>
-              ))}
+                <CodeBlock>
+                  {dec("@Post")}(){"\n"}
+                  {dec("@UseFilters")}({kw("new")} <typ>HttpExceptionFilter</typ>()){"\n"}
+                  {kw("async")} create({dec("@Body")}() dto: <typ>CreateCatDto</typ>) {"{}"}
+                </CodeBlock>
+              </div>
+              {/* コントローラスコープ */}
+              <div style={{ border: `1px solid ${theme.purple}33`, borderRadius: 10, padding: 16, background: theme.purple + "08" }}>
+                <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 8 }}>
+                  <Tag color={theme.purple}>コントローラスコープ</Tag>
+                  <span style={{ color: theme.textMuted, fontSize: 12 }}>@UseFilters() をクラスに付与</span>
+                </div>
+                <CodeBlock>
+                  {dec("@Controller")}(){"\n"}
+                  {dec("@UseFilters")}({kw("new")} <typ>HttpExceptionFilter</typ>()){"\n"}
+                  {kw("export class")} <typ>CatsController</typ> {"{}"}
+                </CodeBlock>
+              </div>
+              {/* グローバルスコープ */}
+              <div style={{ border: `1px solid ${theme.accent}33`, borderRadius: 10, padding: 16, background: theme.accent + "08" }}>
+                <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 8 }}>
+                  <Tag color={theme.accent}>グローバルスコープ</Tag>
+                  <span style={{ color: theme.textMuted, fontSize: 12 }}>app.useGlobalFilters() で全体に適用</span>
+                </div>
+                <CodeBlock>
+                  app.useGlobalFilters({kw("new")} <typ>HttpExceptionFilter</typ>());
+                </CodeBlock>
+              </div>
             </div>
           </Section>
 
